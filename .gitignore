@@ -19,8 +19,10 @@ infra/terraform/*.tfstate.*
 infra/terraform/terraform.tfvars
 infra/terraform/*.tfplan
 
-# OS / IDE
+# OS / IDE / Python cache
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+__pycache__/
+*.pyc

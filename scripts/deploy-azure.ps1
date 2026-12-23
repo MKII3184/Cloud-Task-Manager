@@ -76,13 +76,13 @@ az postgres flexible-server create `
 az postgres flexible-server db create `
   --resource-group $ResourceGroup `
   --server-name $PgName `
-  --database-name $DbName `
+  --name $DbName `
   -o none
 
 az postgres flexible-server firewall-rule create `
   --resource-group $ResourceGroup `
-  --name $PgName `
-  --rule-name AllowAzureServices `
+  --server-name $PgName `
+  --name AllowAzureServices `
   --start-ip-address 0.0.0.0 `
   --end-ip-address 0.0.0.0 `
   -o none

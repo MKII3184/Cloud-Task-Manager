@@ -8,11 +8,11 @@
     </marker>
   </defs>
   <rect width="960" height="440" fill="#f8fafc" rx="12"/>
-  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Kiến trúc Triển khai Cloud Task Manager (Microsoft Azure — Southeast Asia)</text>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Kiến trúc Triển khai Cloud Task Manager (Microsoft Azure — East Asia)</text>
 
   <!-- Azure boundary -->
   <rect x="255" y="60" width="675" height="340" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8 5"/>
-  <text x="275" y="85" font-size="13" font-weight="700" fill="#1d4ed8">Azure Resource Group: rg-cloud-task-manager</text>
+  <text x="275" y="85" font-size="13" font-weight="700" fill="#1d4ed8">Azure Resource Group: rg-cloud-task-manager-24110903 (eastasia)</text>
 
   <!-- User Browser -->
   <rect x="30" y="160" width="165" height="105" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
@@ -51,8 +51,8 @@
 
   <!-- CI/CD + Budget Alert -->
   <rect x="645" y="325" width="255" height="58" rx="8" fill="#ffffff" stroke="#b54708" stroke-width="1.8"/>
-  <text x="772" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Budget Alert &amp; Backup Dump</text>
-  <text x="772" y="368" text-anchor="middle" font-size="11" fill="#475569">Cảnh báo 80% / $20 · pg_dump -Fc</text>
+  <text x="772" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">GitHub Actions &amp; GHCR (v1.0)</text>
+  <text x="772" y="368" text-anchor="middle" font-size="11" fill="#475569">CI/CD Test + Build/Push · Budget alert</text>
 
   <!-- Arrows -->
   <line x1="195" y1="212" x2="292" y2="212" stroke="#0f5cc0" stroke-width="2.2" marker-end="url(#arrow-blue)"/>

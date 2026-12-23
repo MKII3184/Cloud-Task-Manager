@@ -2,7 +2,12 @@
 
 > **Đồ án môn Cloud Computing** (Nhóm 5 sinh viên · Thời gian 10 tuần)  
 > **Ứng dụng:** Web quản lý công việc cá nhân (Đăng ký/Đăng nhập, CRUD, lọc theo trạng thái & quá hạn, `/health`, `/api/metrics`)  
-> **Stack:** HTML/CSS/JS · Node.js 22 / Express · PostgreSQL 17 · Docker & Compose · Terraform · GitHub Actions · Microsoft Azure (`southeastasia`)
+> **Stack:** HTML/CSS/JS · Node.js 22 / Express · PostgreSQL 17 · Docker & Compose · Terraform · GitHub Actions + GHCR · Microsoft Azure (`eastasia`)
+>
+> **🌐 LIVE DEMO:** [https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/](https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/)  
+> **❤️ Health Check:** [https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/health](https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/health)  
+> **📊 Metrics:** [https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/api/metrics](https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/api/metrics)  
+> **📦 GitHub Repo & CI/CD:** [https://github.com/MKII3184/Cloud-Task-Manager](https://github.com/MKII3184/Cloud-Task-Manager) (tag `v1.0`, image `ghcr.io/mkii3184/cloud-task-manager:v1.0`)
 
 ---
 
@@ -44,7 +49,7 @@ Project xây dựng và đóng gói ứng dụng **Cloud Task Manager** đáp �
 | Observability | JSON logs + Azure Log Analytics + `/health` + `/api/metrics` | Theo dõi request, độ trễ, RAM, pool DB, lỗi HTTP và trạng thái DB |
 | Bonus | GitHub Actions CI/CD, Terraform IaC, Load test script | Đáp ứng các tiêu chí điểm cộng (+0.5 CI/CD, +0.25 HTTPS, +0.25 backup, +0.5 IaC, +0.25 load test) |
 
-**Lý do chọn region `southeastasia` (Singapore):** gần Việt Nam nhất trong các region phổ biến của Azure, độ trễ mạng thấp cho người dùng và giảng viên chấm bài.
+**Lý do chọn region `eastasia` (Hong Kong):** policy `sys.regionrestriction` trên tài khoản Azure for Students chỉ cho phép `koreacentral`, `indiasouthcentral`, `uaenorth`, `malaysiawest`, `eastasia` (chặn `southeastasia`); `eastasia` gần Việt Nam và hỗ trợ đầy đủ Container Apps + PostgreSQL 17 Flexible Server.
 
 ---
 
@@ -136,7 +141,10 @@ docker run --rm --env-file .env -p 8080:8080 nhom03/cloud-task-manager:v1.0
 
 ## 7. Các bước triển khai lên cloud (Microsoft Azure)
 
-> **Trạng thái hiện tại:** Đã hoàn thiện mã nguồn, `Dockerfile`, script `deploy-azure.ps1` và Terraform IaC trong `infra/terraform/`. **Chưa thực thi tạo tài nguyên thật** để tránh phát sinh chi phí khi chưa đến buổi deploy/chấm bài.
+> **Trạng thái hiện tại:** **ĐÃ TRIỂN KHAI LIVE** trên Microsoft Azure (`rg-cloud-task-manager-24110903`, region `eastasia`), hoàn toàn tách biệt với các RG/VM sẵn có.
+> - Public HTTPS URL: `https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io/`
+> - Docker image (build & push qua GitHub Actions): `ghcr.io/mkii3184/cloud-task-manager:v1.0`
+> - PostgreSQL 17 Flexible Server: `ctm24110903-pg.postgres.database.azure.com` (database `studydb`, TLS `verify-full`, least-privilege `app_user`)
 
 ### Phương án A: Azure CLI Script (`scripts/deploy-azure.ps1`)
 ```powershell
@@ -213,10 +221,10 @@ Xem trước các tài nguyên rồi xóa toàn bộ Resource Group (xóa cả C
 
 ```powershell
 # 1. Xem danh sách tài nguyên (an toàn, chưa xóa)
-.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager
+.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager-24110903
 
 # 2. Xóa toàn bộ sau khi đã sao lưu dump/minh chứng
-.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager -ConfirmDelete
+.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager-24110903 -ConfirmDelete
 ```
 
 Hoặc nếu triển khai bằng Terraform:

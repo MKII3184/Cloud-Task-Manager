@@ -205,10 +205,10 @@
     <table>
       <tr><th style="width:32%;">Nhóm thực hiện</th><td>Nhóm 03 — 5 sinh viên (Thời gian thực hiện: 10 tuần)</td></tr>
       <tr><th>Nhóm trưởng</th><td><code>24110903</code> — Cloud &amp; DevOps Lead</td></tr>
-      <tr><th>Nền tảng Cloud</th><td>Microsoft Azure (<code>southeastasia</code> — Singapore)</td></tr>
-      <tr><th>Công nghệ chính</th><td>HTML/CSS/JS · Node.js 22 / Express · PostgreSQL 17 · Docker</td></tr>
-      <tr><th>Điểm cộng tích hợp</th><td>GitHub Actions CI/CD · Managed HTTPS · Terraform IaC · Backup/Restore scripts · Load Testing</td></tr>
-      <tr><th>Trạng thái triển khai</th><td>Mã nguồn, kiểm thử local, Docker, IaC &amp; báo cáo đã hoàn thiện; hạ tầng Azure đang ở chế độ dry-run chờ kích hoạt</td></tr>
+      <tr><th>Nền tảng Cloud</th><td>Microsoft Azure (<code>eastasia</code> — Hong Kong)</td></tr>
+      <tr><th>Live HTTPS URL</th><td><code>https://ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io</code></td></tr>
+      <tr><th>GitHub Repo</th><td><code>https://github.com/MKII3184/Cloud-Task-Manager</code> (tag <code>v1.0</code>, CI/CD PASS)</td></tr>
+      <tr><th>Trạng thái triển khai</th><td><strong>ĐÃ TRIỂN KHAI LIVE</strong> (RG mới <code>rg-cloud-task-manager-24110903</code>, không đụng VM/RG cũ)</td></tr>
     </table>
   </div>
 
@@ -244,8 +244,8 @@
     Ứng dụng được đóng gói bằng <strong>Docker multi-stage</strong> chạy dưới người dùng không đặc quyền (<code>node</code>), hỗ trợ triển khai linh hoạt bằng <strong>Docker Compose</strong> ở môi trường học tập và <strong>Azure Container Apps + Azure Database for PostgreSQL Flexible Server</strong> trên cloud. Ngoài các yêu cầu bắt buộc, nhóm đã chuẩn bị đầy đủ các hạng mục điểm cộng: pipeline CI/CD GitHub Actions, Terraform IaC, HTTPS mặc định, script backup/restore kiểm chứng và công cụ kiểm thử tải HTTP.
   </p>
 
-  <div class="callout callout-warn">
-    <strong>Nguyên tắc trung thực về minh chứng:</strong> Báo cáo phân biệt rạch ròi giữa kết quả <strong>đã chạy thực tế trên máy local</strong> (unit/HTTP test Node.js 24, load test local, render sơ đồ và PDF, dry-run script Azure) và các bước <strong>đã viết sẵn mã nguồn/script, chờ chạy trên Docker Engine &amp; Azure</strong> để không tạo ra log giả hoặc phát sinh chi phí ngoài ý muốn.
+  <div class="callout">
+    <strong>Trạng thái kiểm chứng thực tế:</strong> Ứng dụng đã được triển khai <strong>LIVE</strong> trên Azure Container Apps + PostgreSQL 17.12 Flexible Server (TLS <code>verify-full</code>), CI/CD GitHub Actions (tag <code>v1.0</code>) đã build &amp; push image lên GHCR thành công, toàn bộ <strong>T1–T7</strong>, Lab A SQL (gồm <code>EXPLAIN ANALYZE</code> 50.000 dòng) và Live Load Test đều đã <strong>PASS</strong>. Riêng 2 script Docker local (<code>lab-db-persistence.sh</code>, <code>lab-db-backup-restore.sh</code>) chưa chạy do máy chưa cài Docker/<code>pg_dump</code>.
   </div>
 
   <h2>Bảng phân công và tỷ lệ đóng góp</h2>
@@ -309,7 +309,7 @@
 
   <figure>
     <img src="architecture.png" alt="Sơ đồ kiến trúc tổng thể Cloud Task Manager trên Microsoft Azure" />
-    <figcaption>Hình 1. Kiến trúc triển khai trên Microsoft Azure (region southeastasia) và mô hình giám sát / bảo mật.</figcaption>
+    <figcaption>Hình 1. Kiến trúc triển khai LIVE trên Microsoft Azure (region eastasia) và pipeline GitHub Actions + GHCR.</figcaption>
   </figure>
 
   <h2>2.2. Luồng xử lý một yêu cầu tạo công việc</h2>
@@ -376,9 +376,9 @@ CREATE INDEX IF NOT EXISTS idx_tasks_user_overdue
 <section class="page-break">
   <h1>4. Các Dịch Vụ Cloud Microsoft Azure và Lý Do Lựa Chọn</h1>
 
-  <h2>4.1. Lựa chọn region <code>southeastasia</code> (Singapore)</h2>
+  <h2>4.1. Lựa chọn region <code>eastasia</code> (Hong Kong)</h2>
   <p>
-    Nhóm chọn region <strong>Southeast Asia (Singapore)</strong> vì có khoảng cách địa lý gần Việt Nam nhất trong các region chính của Microsoft Azure, giúp giảm độ trễ mạng (RTT) khi người dùng và giảng viên truy cập URL công khai. Đồng thời, region này hỗ trợ đầy đủ cả Azure Container Apps và Azure Database for PostgreSQL Flexible Server phiên bản 17.
+    Policy <code>sys.regionrestriction</code> của tài khoản Azure for Students chỉ cho phép 5 region: <code>koreacentral</code>, <code>indiasouthcentral</code>, <code>uaenorth</code>, <code>malaysiawest</code> và <code>eastasia</code> (chặn <code>southeastasia</code>). Nhóm chọn <strong><code>eastasia</code> (Hong Kong)</strong> vì gần Việt Nam, độ trễ thấp và hỗ trợ đầy đủ cả Azure Container Apps lẫn Azure Database for PostgreSQL Flexible Server phiên bản 17.
   </p>
 
   <h2>4.2. So sánh tự cài DB trên VM vs Managed Database</h2>
@@ -587,29 +587,30 @@ Container App : ctmnhom03-app (ctmnhom03-env) -> ghcr.io/example/cloud-task-mana
     </thead>
     <tbody>
       <tr><td>U1</td><td>Hash/verify password &amp; token HMAC</td><td>Đúng mật khẩu khớp; sai/giả mạo token bị từ chối</td><td class="status-pass">PASS (local <code>npm test</code>)</td></tr>
-      <tr><td>T1</td><td>Mở URL trang chủ <code>/</code></td><td>HTTP 200, hiển thị giao diện web</td><td class="status-pass">PASS local (chờ URL cloud)</td></tr>
-      <tr><td>T2</td><td>Đăng ký, chặn trùng email, đăng nhập</td><td>Trả <code>201</code>, <code>409</code>, <code>200</code>, <code>401</code> đúng logic</td><td class="status-pass">PASS local (chờ PG thật)</td></tr>
-      <tr><td>T3</td><td>CRUD + lọc trạng thái + cô lập 2 user</td><td>Thêm/sửa/lọc/xóa đúng; user B bị chặn <code>404</code></td><td class="status-pass">PASS local (chờ PG thật)</td></tr>
-      <tr><td>T4</td><td>Khởi động lại app / thay container DB</td><td>Dữ liệu vẫn còn trong volume / cloud DB</td><td class="status-wait">Chờ Docker &amp; Azure</td></tr>
-      <tr><td>T5</td><td>Gọi <code>GET /health</code></td><td><code>200 ok</code> khi DB sống, <code>503 degraded</code> khi lỗi</td><td class="status-pass">PASS local (cả 2 nhánh)</td></tr>
-      <tr><td>T6</td><td>Gửi dữ liệu sai (title rỗng, ngày sai)</td><td>HTTP <code>400</code>/<code>401</code>, server không dừng</td><td class="status-pass">PASS local</td></tr>
-      <tr><td>T7</td><td>Xem log request &amp; metrics</td><td>Log JSON có <code>requestId</code>, không lộ secret; <code>/api/metrics</code> hoạt động</td><td class="status-pass">PASS local (chờ ảnh Azure)</td></tr>
+      <tr><td>T1</td><td>Mở URL trang chủ <code>/</code></td><td>HTTP 200, hiển thị giao diện web</td><td class="status-pass">PASS LIVE (HTTPS 200)</td></tr>
+      <tr><td>T2</td><td>Đăng ký, chặn trùng email, đăng nhập</td><td>Trả <code>201</code>, <code>409</code>, <code>200</code>, <code>401</code> đúng logic</td><td class="status-pass">PASS LIVE (PG 17.12)</td></tr>
+      <tr><td>T3</td><td>CRUD + lọc trạng thái + cô lập 2 user</td><td>Thêm/sửa/lọc/xóa đúng; user B bị chặn <code>404</code></td><td class="status-pass">PASS LIVE (id 50008)</td></tr>
+      <tr><td>T4</td><td>Rollout container mới (<code>az containerapp update</code>)</td><td><code>uptimeSeconds</code> reset (436→17), 5 task giữ nguyên</td><td class="status-pass">PASS LIVE (Azure PG17)</td></tr>
+      <tr><td>T5</td><td>Gọi <code>GET /health</code></td><td><code>200 ok</code> khi DB sống, <code>503 degraded</code> khi lỗi</td><td class="status-pass">PASS LIVE (TLS OK)</td></tr>
+      <tr><td>T6</td><td>Gửi dữ liệu sai (title rỗng, ngày sai)</td><td>HTTP <code>400</code>/<code>401</code>, server không dừng</td><td class="status-pass">PASS LIVE (HTTP 400)</td></tr>
+      <tr><td>T7</td><td>Xem log request &amp; metrics</td><td>JSON log sạch trên Azure, <code>/api/metrics</code> OK</td><td class="status-pass">PASS LIVE (1–2ms DB)</td></tr>
     </tbody>
   </table>
   <p style="font-size:9pt;color:#475569;">Kết quả chạy thực tế lệnh <code>npm test</code> (Node.js v24.13.0): <strong>2/2 pass, 0 fail, thời gian 1541.9 ms</strong>.</p>
 
-  <h2>9.3. Kết quả kiểm thử tải cục bộ (<code>scripts/load-test.js</code>)</h2>
-  <p>
-    Đo thực tế trên máy Windows (Node.js v24.13.0) chống lại <code>GET /health</code> với fake in-memory DB nhằm đánh giá overhead tầng HTTP/Express. <em>Lưu ý: chưa bao gồm độ trễ mạng Internet và PostgreSQL thật — cần chạy lại trên URL cloud sau khi deploy.</em>
-  </p>
+  <h2>9.3. Kết quả kiểm thử tải LIVE &amp; Lab A PostgreSQL 17.12</h2>
   <table>
     <thead>
-      <tr><th>Requests</th><th>Concurrency</th><th>HTTP 200 / Lỗi</th><th>Throughput</th><th>p50</th><th>p95</th><th>p99 / Max</th></tr>
+      <tr><th>Môi trường (<code>scripts/load-test.js</code>)</th><th>Requests / Conc</th><th>HTTP 200 / Lỗi</th><th>Throughput</th><th>p50</th><th>p95</th><th>p99 / Max</th></tr>
     </thead>
     <tbody>
-      <tr><td>200</td><td>20</td><td>200 / 0 (0%)</td><td>453.13 req/s</td><td>25.86 ms</td><td>93.47 ms</td><td>105.51 / 133.44 ms</td></tr>
+      <tr><td>Local (in-memory DB)</td><td>200 / 20</td><td>200 / 0 (0%)</td><td>453.13 req/s</td><td>25.86 ms</td><td>93.47 ms</td><td>105.51 / 133.44 ms</td></tr>
+      <tr><td><strong>Azure HTTPS + PG 17.12 TLS</strong></td><td>50 / 10</td><td><strong>50 / 0 (0%)</strong></td><td><strong>68.81 req/s</strong></td><td>53.84 ms</td><td>365.04 ms</td><td>504.45 ms</td></tr>
     </tbody>
   </table>
+  <p style="font-size:8.6pt;color:#334155;">
+    <strong>Lab A LIVE trên Azure PG 17.12:</strong> <code>UNIQUE</code> → lỗi <code>23505</code> · <code>CHECK btrim(title)</code> → lỗi <code>23514</code> · <code>ROLLBACK</code> khôi phục <code>done=true</code> · <code>app_user</code> (<code>rolsuper=false, crud=true, trunc=false</code>) · <code>EXPLAIN ANALYZE</code> 50.000 dòng: <code>Index Scan using idx_tasks_user_overdue</code> (4.169 dòng, <strong>2.692 ms</strong>).
+  </p>
 </section>
 
 <!-- PAGE 12: COST ESTIMATE & CLEANUP -->
@@ -699,11 +700,11 @@ Container App : ctmnhom03-app (ctmnhom03-env) -> ghcr.io/example/cloud-task-mana
       <tr><th>Tiêu chí kiểm tra</th><th>Trạng thái</th><th>Ghi chú hành động cuối cùng</th></tr>
     </thead>
     <tbody>
-      <tr><td>URL công khai truy cập được</td><td class="status-wait">Chờ deploy</td><td>Chạy <code>deploy-azure.ps1 -Execute</code> hoặc <code>terraform apply</code> trước buổi chấm</td></tr>
+      <tr><td>URL công khai truy cập được</td><td class="status-pass">PASS LIVE</td><td><code>ctm24110903-app.ambitiousdune-77848fb1.eastasia.azurecontainerapps.io</code></td></tr>
       <tr><td>Tài khoản demo và dữ liệu mẫu hoạt động</td><td class="status-pass">Sẵn sàng</td><td>Chạy <code>backend/src/seed.js</code> với <code>DEMO_USER_PASSWORD</code></td></tr>
       <tr><td>Repository không chứa secret</td><td class="status-pass">Đạt</td><td><code>.gitignore</code> chặn <code>.env</code>, <code>*.dump</code>, <code>*.pem</code>, <code>terraform.tfvars</code></td></tr>
-      <tr><td>Docker image build và chạy thành công</td><td class="status-wait">Chờ Docker</td><td>Chạy <code>docker compose up -d --build</code> trên máy có Docker</td></tr>
-      <tr><td>Database lưu dữ liệu bền vững</td><td class="status-wait">Chờ Docker</td><td>Chạy <code>scripts/lab-db-persistence.sh</code> và chụp minh chứng</td></tr>
+      <tr><td>Docker image build và chạy thành công</td><td class="status-pass">PASS CI/CD</td><td>GHCR <code>ghcr.io/mkii3184/cloud-task-manager:v1.0</code> chạy trên Container Apps</td></tr>
+      <tr><td>Database lưu dữ liệu bền vững</td><td class="status-pass">PASS LIVE (T4)</td><td>Azure PG 17.12 giữ nguyên dữ liệu sau rollout container mới (uptime 436→17s)</td></tr>
       <tr><td><code>/health</code> trả về trạng thái hợp lệ</td><td class="status-pass">PASS local</td><td>Đã test cả <code>200 ok</code> và <code>503 degraded</code></td></tr>
       <tr><td>Có log và ít nhất một thông tin monitoring</td><td class="status-pass">Sẵn sàng</td><td>JSON log + <code>/api/metrics</code> + Log Analytics workspace</td></tr>
       <tr><td>Có sơ đồ kiến trúc đúng với hệ thống thực tế</td><td class="status-pass">Đạt</td><td><code>docs/architecture.png</code>, <code>erd.png</code>, <code>request-flow.png</code>, <code>rpo-rto.png</code></td></tr>
