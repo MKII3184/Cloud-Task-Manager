@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#f8fafc" rx="12"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Kiến trúc Triển khai Cloud Task Manager (Microsoft Azure — Southeast Asia)</text>
+
+  <!-- Azure boundary -->
+  <rect x="255" y="60" width="675" height="340" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="275" y="85" font-size="13" font-weight="700" fill="#1d4ed8">Azure Resource Group: rg-cloud-task-manager</text>
+
+  <!-- User Browser -->
+  <rect x="30" y="160" width="165" height="105" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="112" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Trình duyệt Người dùng</text>
+  <text x="112" y="216" text-anchor="middle" font-size="11.5" fill="#475569">Web UI (HTML/CSS/JS)</text>
+  <text x="112" y="236" text-anchor="middle" font-size="11" fill="#64748b">Không lưu DB secret</text>
+
+  <!-- Container App -->
+  <rect x="295" y="125" width="265" height="170" rx="10" fill="#ffffff" stroke="#0f5cc0" stroke-width="2"/>
+  <rect x="295" y="125" width="265" height="34" rx="10" fill="#0f5cc0"/>
+  <rect x="295" y="145" width="265" height="14" fill="#0f5cc0"/>
+  <text x="427" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Azure Container Apps (PaaS)</text>
+  <text x="427" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Node.js 22 / Express (v1.0)</text>
+  <text x="427" y="203" text-anchor="middle" font-size="11.5" fill="#334155">Port 8080 · 0.25 vCPU · 0.5 GiB RAM</text>
+  <text x="427" y="223" text-anchor="middle" font-size="11" fill="#334155">Auth (scrypt + HMAC token) · CRUD API</text>
+  <text x="427" y="242" text-anchor="middle" font-size="11" fill="#334155">GET /health · GET /api/metrics</text>
+  <rect x="320" y="256" width="215" height="26" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="427" y="273" text-anchor="middle" font-size="10.5" fill="#0f172a">Secrets: JWT_SECRET, DB_PASSWORD</text>
+
+  <!-- PostgreSQL Flexible Server -->
+  <rect x="645" y="125" width="255" height="170" rx="10" fill="#ffffff" stroke="#067647" stroke-width="2"/>
+  <rect x="645" y="125" width="255" height="34" rx="10" fill="#067647"/>
+  <rect x="645" y="145" width="255" height="14" fill="#067647"/>
+  <text x="772" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PostgreSQL 17 Flexible Server</text>
+  <text x="772" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Database: studydb</text>
+  <text x="772" y="203" text-anchor="middle" font-size="11.5" fill="#334155">SKU: B_Standard_B1ms · 32 GB</text>
+  <text x="772" y="223" text-anchor="middle" font-size="11" fill="#334155">Bảng: users, tasks + indexes</text>
+  <text x="772" y="242" text-anchor="middle" font-size="11" fill="#334155">Role ít quyền: app_user (CRUD only)</text>
+  <rect x="670" y="256" width="205" height="26" rx="5" fill="#ecfdf3" stroke="#abefc6"/>
+  <text x="772" y="273" text-anchor="middle" font-size="10.5" fill="#065f46">Backup tự động 7 ngày · TLS verify-full</text>
+
+  <!-- Log Analytics & Monitoring -->
+  <rect x="295" y="325" width="265" height="58" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="427" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">Log Analytics &amp; Azure Monitor</text>
+  <text x="427" y="368" text-anchor="middle" font-size="11" fill="#475569">JSON Logs · CPU / Memory / HTTP Metrics</text>
+
+  <!-- CI/CD + Budget Alert -->
+  <rect x="645" y="325" width="255" height="58" rx="8" fill="#ffffff" stroke="#b54708" stroke-width="1.8"/>
+  <text x="772" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Budget Alert &amp; Backup Dump</text>
+  <text x="772" y="368" text-anchor="middle" font-size="11" fill="#475569">Cảnh báo 80% / $20 · pg_dump -Fc</text>
+
+  <!-- Arrows -->
+  <line x1="195" y1="212" x2="292" y2="212" stroke="#0f5cc0" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="244" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#0f5cc0">HTTPS :443</text>
+  <text x="244" y="229" text-anchor="middle" font-size="10" fill="#475569">REST API</text>
+
+  <line x1="560" y1="212" x2="642" y2="212" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="601" y="197" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">TCP :5432</text>
+  <text x="601" y="228" text-anchor="middle" font-size="10" fill="#067647">TLS · Pool≤10</text>
+
+  <line x1="427" y1="295" x2="427" y2="322" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="772" y1="295" x2="772" y2="322" stroke="#b54708" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <text x="480" y="424" text-anchor="middle" font-size="11" fill="#64748b">Ghi chú: Ở môi trường Docker local, Container App chạy ở :8080 và kết nối PostgreSQL qua service name db:5432 với named volume cdb-study-data.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="330" fill="#f8fafc" rx="12"/>
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Sơ đồ Thực thể – Quan hệ (ERD): users và tasks</text>
+
+  <!-- USERS table -->
+  <rect x="65" y="75" width="270" height="190" rx="8" fill="#ffffff" stroke="#0f5cc0" stroke-width="2"/>
+  <rect x="65" y="75" width="270" height="36" rx="8" fill="#0f5cc0"/>
+  <rect x="65" y="96" width="270" height="15" fill="#0f5cc0"/>
+  <text x="200" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">users</text>
+  <text x="82" y="135" font-size="12.5" font-weight="700" fill="#0f172a">PK  id</text><text x="318" y="135" text-anchor="end" font-size="11.5" fill="#475569">bigint IDENTITY</text>
+  <line x1="65" y1="148" x2="335" y2="148" stroke="#e2e8f0"/>
+  <text x="82" y="172" font-size="12.5" font-weight="700" fill="#0f172a">UK  email</text><text x="318" y="172" text-anchor="end" font-size="11.5" fill="#475569">text UNIQUE NOT NULL</text>
+  <line x1="65" y1="185" x2="335" y2="185" stroke="#e2e8f0"/>
+  <text x="82" y="209" font-size="12.5" fill="#0f172a">    password_hash</text><text x="318" y="209" text-anchor="end" font-size="11.5" fill="#475569">text NOT NULL</text>
+  <line x1="65" y1="222" x2="335" y2="222" stroke="#e2e8f0"/>
+  <text x="82" y="246" font-size="12.5" fill="#0f172a">    created_at</text><text x="318" y="246" text-anchor="end" font-size="11.5" fill="#475569">timestamptz DEFAULT NOW()</text>
+
+  <!-- TASKS table -->
+  <rect x="465" y="60" width="295" height="245" rx="8" fill="#ffffff" stroke="#067647" stroke-width="2"/>
+  <rect x="465" y="60" width="295" height="36" rx="8" fill="#067647"/>
+  <rect x="465" y="81" width="295" height="15" fill="#067647"/>
+  <text x="612" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">tasks</text>
+  <text x="482" y="118" font-size="12.5" font-weight="700" fill="#0f172a">PK  id</text><text x="744" y="118" text-anchor="end" font-size="11.5" fill="#475569">bigint IDENTITY</text>
+  <line x1="465" y1="129" x2="760" y2="129" stroke="#e2e8f0"/>
+  <text x="482" y="150" font-size="12.5" font-weight="700" fill="#b45309">FK  user_id</text><text x="744" y="150" text-anchor="end" font-size="11.5" fill="#475569">bigint → users(id)</text>
+  <line x1="465" y1="161" x2="760" y2="161" stroke="#e2e8f0"/>
+  <text x="482" y="182" font-size="12.5" fill="#0f172a">    title</text><text x="744" y="182" text-anchor="end" font-size="11.5" fill="#475569">text CHECK (btrim &gt; 0)</text>
+  <line x1="465" y1="193" x2="760" y2="193" stroke="#e2e8f0"/>
+  <text x="482" y="214" font-size="12.5" fill="#0f172a">    description</text><text x="744" y="214" text-anchor="end" font-size="11.5" fill="#475569">text DEFAULT '' (≤2000)</text>
+  <line x1="465" y1="225" x2="760" y2="225" stroke="#e2e8f0"/>
+  <text x="482" y="246" font-size="12.5" fill="#0f172a">    due_date</text><text x="744" y="246" text-anchor="end" font-size="11.5" fill="#475569">date (nullable)</text>
+  <line x1="465" y1="257" x2="760" y2="257" stroke="#e2e8f0"/>
+  <text x="482" y="278" font-size="12.5" fill="#0f172a">    done</text><text x="744" y="278" text-anchor="end" font-size="11.5" fill="#475569">boolean DEFAULT false</text>
+  <text x="482" y="297" font-size="10.8" fill="#64748b">Indexes: (user_id, done) · partial (user_id, due_date)</text>
+
+  <!-- 1-to-many crow's foot connector -->
+  <line x1="335" y1="150" x2="465" y2="150" stroke="#334155" stroke-width="2.2"/>
+  <line x1="350" y1="140" x2="350" y2="160" stroke="#334155" stroke-width="2.2"/>
+  <line x1="358" y1="140" x2="358" y2="160" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="441" cy="150" r="5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="448" y1="150" x2="465" y2="140" stroke="#334155" stroke-width="2"/>
+  <line x1="448" y1="150" x2="465" y2="160" stroke="#334155" stroke-width="2"/>
+  <text x="400" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1 : 0..N</text>
+  <text x="400" y="171" text-anchor="middle" font-size="11" fill="#475569">sở hữu</text>
+</svg>

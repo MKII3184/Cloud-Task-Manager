@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Báo Cáo Đồ Án Cloud Computing — Cloud Task Manager</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 14mm 14mm 14mm;
+    @bottom-center {
+      content: "Trang " counter(page) " / " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  @page :first {
+    @bottom-center { content: ""; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.4;
+    color: #1e293b;
+    margin: 0;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 262mm;
+    border: 2px solid #0f5cc0;
+    border-radius: 10px;
+    padding: 24mm 16mm 18mm;
+    text-align: center;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #0f5cc0;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: 24pt;
+    color: #0f172a;
+    margin: 18px 0 10px;
+    line-height: 1.25;
+    border: none;
+  }
+  .cover h2 {
+    font-size: 14pt;
+    color: #0f5cc0;
+    font-weight: 600;
+    margin: 0 0 22px;
+    border: none;
+  }
+  .cover-meta {
+    text-align: left;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 155mm;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .cover-footer {
+    font-size: 9.8pt;
+    color: #475569;
+  }
+  h1 {
+    font-size: 16pt;
+    color: #0f172a;
+    border-bottom: 2px solid #0f5cc0;
+    padding-bottom: 5px;
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-size: 12.2pt;
+    color: #0f5cc0;
+    margin: 14px 0 6px;
+  }
+  h3 {
+    font-size: 10.6pt;
+    color: #0f172a;
+    margin: 10px 0 4px;
+  }
+  p { margin: 0 0 8px; text-align: justify; }
+  ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px;
+    font-size: 8.6pt;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 6.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eff6ff;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.9pt;
+    line-height: 1.32;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+    margin: 5px 0 8px;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.3pt;
+    background: #eef2f6;
+    padding: 1px 3px;
+    border-radius: 3px;
+    color: #0369a1;
+  }
+  pre code { background: transparent; padding: 0; color: #0f172a; }
+  figure {
+    margin: 7px 0 9px;
+    text-align: center;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    max-height: 82mm;
+    width: auto;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    font-size: 8.8pt;
+    color: #475569;
+    font-style: italic;
+    margin-top: 5px;
+  }
+  .callout {
+    background: #eff6ff;
+    border-left: 4px solid #0f5cc0;
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 4px solid #b45309;
+  }
+  .status-pass {
+    color: #067647;
+    font-weight: 700;
+  }
+  .status-wait {
+    color: #b54708;
+    font-weight: 700;
+  }
+  .toc-list { list-style: none; padding-left: 0; }
+  .toc-list li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #cbd5e1;
+    padding: 4px 0;
+    font-size: 9.8pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<section class="cover">
+  <div>
+    <div class="cover-badge">Đồ án môn học Cloud Computing</div>
+    <h1>CLOUD TASK MANAGER</h1>
+    <h2>Triển Khai Ứng Dụng Quản Lý Công Việc Cá Nhân Trên Microsoft Azure Với PostgreSQL 17, Docker, Terraform &amp; CI/CD</h2>
+    <p style="text-align:center;color:#475569;font-size:10.5pt;">
+      Báo cáo kỹ thuật tổng hợp kết hợp yêu cầu <strong>Project Cloud Computing</strong> và chuyên đề <strong>Cloud Database (PostgreSQL 17)</strong>
+    </p>
+  </div>
+
+  <div class="cover-meta">
+    <table>
+      <tr><th style="width:32%;">Nhóm thực hiện</th><td>Nhóm 03 — 5 sinh viên (Thời gian thực hiện: 10 tuần)</td></tr>
+      <tr><th>Nhóm trưởng</th><td><code>24110903</code> — Cloud &amp; DevOps Lead</td></tr>
+      <tr><th>Nền tảng Cloud</th><td>Microsoft Azure (<code>southeastasia</code> — Singapore)</td></tr>
+      <tr><th>Công nghệ chính</th><td>HTML/CSS/JS · Node.js 22 / Express · PostgreSQL 17 · Docker</td></tr>
+      <tr><th>Điểm cộng tích hợp</th><td>GitHub Actions CI/CD · Managed HTTPS · Terraform IaC · Backup/Restore scripts · Load Testing</td></tr>
+      <tr><th>Trạng thái triển khai</th><td>Mã nguồn, kiểm thử local, Docker, IaC &amp; báo cáo đã hoàn thiện; hạ tầng Azure đang ở chế độ dry-run chờ kích hoạt</td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <strong>Phiên bản tài liệu:</strong> v1.0 · <strong>Ngày lập:</strong> 23/12/2026<br/>
+    <em>Lưu ý: Không có mật khẩu, access key, token hay file <code>.env</code> nào được lưu trong repository hoặc báo cáo này.</em>
+  </div>
+</section>
+
+<!-- PAGE 2: TOC & EXECUTIVE SUMMARY & TEAM -->
+<section class="page-break">
+  <h1>Mục Lục &amp; Tóm Tắt Điều Hành</h1>
+  <ul class="toc-list">
+    <li><span>1. Bài toán, mục tiêu và chức năng ứng dụng</span><span>3</span></li>
+    <li><span>2. Kiến trúc hệ thống và luồng xử lý dữ liệu</span><span>4</span></li>
+    <li><span>3. Thiết kế cơ sở dữ liệu PostgreSQL 17</span><span>5</span></li>
+    <li><span>4. Lựa chọn dịch vụ Cloud Microsoft Azure</span><span>6</span></li>
+    <li><span>5. Đóng gói Docker và triển khai cục bộ</span><span>7</span></li>
+    <li><span>6. Quản lý cấu hình, Secret, bảo mật và phân quyền</span><span>8</span></li>
+    <li><span>7. Lab Database: Lưu bền vững, Backup/Restore, RPO &amp; RTO</span><span>9</span></li>
+    <li><span>8. Tự động hóa: CI/CD GitHub Actions &amp; Terraform IaC</span><span>10</span></li>
+    <li><span>9. Giám sát, log và kết quả kiểm thử (T1–T7 &amp; Load Test)</span><span>11</span></li>
+    <li><span>10. Dự toán chi phí 1 tháng và kế hoạch dọn tài nguyên</span><span>12</span></li>
+    <li><span>11. Khó khăn, bài học kinh nghiệm và đáp án tự kiểm tra</span><span>13</span></li>
+    <li><span>12. Checklist trước khi nộp &amp; tài liệu tham khảo</span><span>14</span></li>
+  </ul>
+
+  <h2>Tóm tắt điều hành</h2>
+  <p>
+    Đề tài xây dựng ứng dụng web quản lý công việc cá nhân <strong>Cloud Task Manager</strong> có đầy đủ chức năng xác thực tài khoản, CRUD công việc, quản lý hạn chót, lọc theo trạng thái và cảnh báo quá hạn. Cơ sở dữ liệu sử dụng <strong>PostgreSQL 17</strong> theo đúng thiết kế quan hệ <code>users</code>–<code>tasks</code>, ràng buộc toàn vẹn, tài khoản chạy ứng dụng ít quyền <code>app_user</code>, chỉ mục tối ưu và bộ script sao lưu/khôi phục.
+  </p>
+  <p>
+    Ứng dụng được đóng gói bằng <strong>Docker multi-stage</strong> chạy dưới người dùng không đặc quyền (<code>node</code>), hỗ trợ triển khai linh hoạt bằng <strong>Docker Compose</strong> ở môi trường học tập và <strong>Azure Container Apps + Azure Database for PostgreSQL Flexible Server</strong> trên cloud. Ngoài các yêu cầu bắt buộc, nhóm đã chuẩn bị đầy đủ các hạng mục điểm cộng: pipeline CI/CD GitHub Actions, Terraform IaC, HTTPS mặc định, script backup/restore kiểm chứng và công cụ kiểm thử tải HTTP.
+  </p>
+
+  <div class="callout callout-warn">
+    <strong>Nguyên tắc trung thực về minh chứng:</strong> Báo cáo phân biệt rạch ròi giữa kết quả <strong>đã chạy thực tế trên máy local</strong> (unit/HTTP test Node.js 24, load test local, render sơ đồ và PDF, dry-run script Azure) và các bước <strong>đã viết sẵn mã nguồn/script, chờ chạy trên Docker Engine &amp; Azure</strong> để không tạo ra log giả hoặc phát sinh chi phí ngoài ý muốn.
+  </div>
+
+  <h2>Bảng phân công và tỷ lệ đóng góp</h2>
+  <table>
+    <thead>
+      <tr><th>STT</th><th>Thành viên / MSSV</th><th>Vai trò</th><th>Nhiệm vụ chính</th><th>Tỷ lệ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><code>24110903</code> (Nhóm trưởng)</td><td>Cloud &amp; DevOps</td><td>Azure Container Apps, PostgreSQL Flexible Server, Terraform IaC, CI/CD, Budget Alert, Cleanup script</td><td>20%</td></tr>
+      <tr><td>2</td><td>Thành viên 2 (điền tên)</td><td>Backend Developer</td><td>Express REST API, Auth (<code>scrypt</code> + HMAC token), <code>/health</code>, <code>/api/metrics</code>, unit/integration tests</td><td>20%</td></tr>
+      <tr><td>3</td><td>Thành viên 3 (điền tên)</td><td>Database Engineer</td><td>Schema PostgreSQL 17, <code>app_user</code>, Lab A/B/C, partial index quá hạn, <code>EXPLAIN</code>, backup/restore</td><td>20%</td></tr>
+      <tr><td>4</td><td>Thành viên 4 (điền tên)</td><td>Frontend Developer</td><td>UI tiếng Việt responsive, modal sửa công việc, bộ lọc &amp; tìm kiếm, XSS-safe DOM, accessibility</td><td>20%</td></tr>
+      <tr><td>5</td><td>Thành viên 5 (điền tên)</td><td>QA &amp; Documentation</td><td>Kiểm thử T1–T7, load test script, tổng hợp báo cáo PDF, dàn ý slide và kịch bản video demo 5–7 phút</td><td>20%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PAGE 3: PROBLEM, GOALS & FEATURES -->
+<section class="page-break">
+  <h1>1. Bài Toán, Mục Tiêu và Chức Năng Ứng Dụng</h1>
+
+  <h2>1.1. Đặt vấn đề</h2>
+  <p>
+    Sinh viên và người dùng cá nhân cần một công cụ nhẹ, truy cập được từ trình duyệt qua Internet để theo dõi danh sách công việc hằng ngày, thời hạn hoàn thành và tiến độ. Từ góc độ kỹ thuật môn học Cloud Computing, ứng dụng phải vượt ra khỏi phạm vi chạy cục bộ trên laptop: cần đóng gói thành container tái lập được, lưu dữ liệu bền vững trên cơ sở dữ liệu tách biệt, quản lý cấu hình/secret qua biến môi trường, có endpoint theo dõi sức khỏe, log và kiểm soát chi phí.
+  </p>
+
+  <h2>1.2. Đối chiếu yêu cầu chức năng tối thiểu</h2>
+  <table>
+    <thead>
+      <tr><th>STT</th><th>Yêu cầu đề bài</th><th>Cách hiện thực trong Cloud Task Manager</th><th>Endpoint / Giao diện</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Tạo tài khoản và đăng nhập</td><td>Đăng ký (chặn email trùng), đăng nhập, băm mật khẩu <code>scrypt</code> + salt ngẫu nhiên, cấp Bearer token HMAC-SHA256 có hạn dùng</td><td><code>POST /api/auth/register</code>, <code>/login</code>, <code>GET /me</code></td></tr>
+      <tr><td>2</td><td>Thêm công việc mới</td><td>Form tạo công việc gồm tên (bắt buộc), mô tả (≤ 2000 ký tự), hạn chót <code>due_date</code> (<code>YYYY-MM-DD</code>)</td><td><code>POST /api/tasks</code></td></tr>
+      <tr><td>3</td><td>Xem danh sách công việc</td><td>Hiển thị theo thứ tự chưa xong trước, ưu tiên hạn chót sớm; kèm 4 thẻ thống kê Tổng / Chưa xong / Đã xong / Quá hạn</td><td><code>GET /api/tasks</code></td></tr>
+      <tr><td>4</td><td>Cập nhật tên, mô tả, thời hạn, trạng thái</td><td>Checkbox hoàn thành nhanh và hộp thoại <code>&lt;dialog&gt;</code> cập nhật toàn bộ trường</td><td><code>PATCH /api/tasks/:id</code></td></tr>
+      <tr><td>5</td><td>Xóa công việc</td><td>Hộp thoại xác nhận trước khi xóa; chỉ chủ sở hữu mới xóa được</td><td><code>DELETE /api/tasks/:id</code></td></tr>
+      <tr><td>6</td><td>Lọc Chưa hoàn thành &amp; Đã hoàn thành</td><td>Bộ lọc <code>Tất cả</code>, <code>Chưa hoàn thành</code>, <code>Đã hoàn thành</code>, mở rộng thêm <code>Quá hạn</code> và ô tìm kiếm</td><td><code>GET /api/tasks?status=...&amp;q=...</code></td></tr>
+      <tr><td>7</td><td>Lưu dữ liệu trong cơ sở dữ liệu</td><td>PostgreSQL 17 với bảng <code>users</code> và <code>tasks</code>, toàn vẹn khóa ngoại và constraint</td><td><code>db/01-schema.sql</code></td></tr>
+      <tr><td>8</td><td>Trang / API kiểm tra trạng thái</td><td>Ping trực tiếp DB (<code>SELECT 1</code>), trả độ trễ, phiên bản, uptime; trả HTTP 503 khi DB mất kết nối</td><td><code>GET /health</code> + badge UI</td></tr>
+      <tr><td>9</td><td>Dữ liệu mẫu cho giảng viên kiểm thử</td><td>Script seed tạo user <code>demo@example.test</code> và 5 công việc mẫu (mật khẩu lấy từ biến <code>DEMO_USER_PASSWORD</code>)</td><td><code>backend/src/seed.js</code>, <code>db/02-seed.sql</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>1.3. Chức năng mở rộng theo chuyên đề Cloud Database</h2>
+  <ul>
+    <li><strong>Cảnh báo và lọc công việc quá hạn (<code>due_date</code>):</strong> tự động tính trạng thái quá hạn (<code>!done &amp;&amp; due_date &lt; hôm nay</code>), đồng bộ giữa giao diện web và chỉ mục tối ưu trong PostgreSQL.</li>
+    <li><strong>Quan sát hệ thống (Observability):</strong> endpoint <code>GET /api/metrics</code> trả số request, số phản hồi lỗi, độ trễ trung bình, dung lượng RAM (RSS/Heap) và trạng thái connection pool.</li>
+    <li><strong>Giao diện an toàn &amp; dễ truy cập (Accessibility):</strong> sử dụng HTML ngữ nghĩa, nhãn <code>&lt;label for&gt;</code>, focus ring rõ ràng, hộp thoại bàn phím <code>&lt;dialog&gt;</code> và render dữ liệu bằng <code>textContent</code> (phòng chống XSS).</li>
+  </ul>
+</section>
+
+<!-- PAGE 4: ARCHITECTURE & REQUEST FLOW -->
+<section class="page-break">
+  <h1>2. Kiến Trúc Hệ Thống và Luồng Dữ Liệu</h1>
+
+  <h2>2.1. Kiến trúc triển khai tổng thể</h2>
+  <p>
+    Hệ thống theo mô hình 3 tầng rõ ràng: <strong>Trình duyệt (Frontend tĩnh)</strong> → <strong>Backend Node.js/Express (Container Apps)</strong> → <strong>PostgreSQL 17 Flexible Server</strong>. Trình duyệt tuyệt đối không kết nối thẳng tới database và không bao giờ nhận thông tin bí mật của database. Mọi kết nối từ Internet đi qua HTTPS cổng 443 do Azure Container Apps quản lý.
+  </p>
+
+  <figure>
+    <img src="architecture.png" alt="Sơ đồ kiến trúc tổng thể Cloud Task Manager trên Microsoft Azure" />
+    <figcaption>Hình 1. Kiến trúc triển khai trên Microsoft Azure (region southeastasia) và mô hình giám sát / bảo mật.</figcaption>
+  </figure>
+
+  <h2>2.2. Luồng xử lý một yêu cầu tạo công việc</h2>
+  <p>
+    Hình 2 minh họa luồng đi từ trình duyệt đến PostgreSQL khi người dùng gọi <code>POST /api/tasks</code>. Hai lớp xác thực được tách biệt rõ: (1) xác thực <em>người dùng ứng dụng</em> bằng Bearer token do backend ký, và (2) xác thực <em>kết nối database</em> bằng tài khoản ít quyền <code>app_user</code>.
+  </p>
+
+  <figure>
+    <img src="request-flow.png" alt="Luồng request tạo công việc POST /api/tasks" />
+    <figcaption>Hình 2. Biểu đồ tuần tự POST /api/tasks bao gồm nhánh từ chối sớm khi input không hợp lệ.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>Giải thích thiết kế nhánh lỗi:</strong> Backend từ chối dữ liệu sai định dạng (tên rỗng, toàn khoảng trắng, ngày không tồn tại như <code>2026-02-31</code>) <em>trước khi</em> mượn kết nối DB để tránh tốn tài nguyên và trả lỗi thân thiện (HTTP 400). Tuy nhiên, database vẫn giữ nguyên ràng buộc <code>CHECK</code>/<code>NOT NULL</code>/<code>FK</code> như tuyến phòng thủ cuối cùng khi có nhiều client khác truy cập.
+  </div>
+</section>
+
+<!-- PAGE 5: DATABASE DESIGN -->
+<section class="page-break">
+  <h1>3. Thiết Kế Cơ Sở Dữ Liệu PostgreSQL 17</h1>
+
+  <h2>3.1. Mô hình quan hệ (ERD)</h2>
+  <p>
+    Vì bài toán xoay quanh truy vấn quan hệ điển hình <em>“lấy các công việc chưa hoàn thành / quá hạn của user hiện tại”</em>, nhóm chọn mô hình <strong>Relational (PostgreSQL 17)</strong> xuyên suốt từ local tới cloud để đồng nhất công cụ, đảm bảo khóa ngoại và ràng buộc toàn vẹn.
+  </p>
+
+  <figure>
+    <img src="erd.png" alt="Sơ đồ ERD users và tasks" style="max-height:50mm;" />
+    <figcaption>Hình 3. Sơ đồ ERD giữa bảng users và tasks (quan hệ 1 : 0..N) cùng các chỉ mục tối ưu.</figcaption>
+  </figure>
+
+  <h2>3.2. Chi tiết ràng buộc và kiểu dữ liệu</h2>
+  <table>
+    <thead>
+      <tr><th>Bảng.Cột</th><th>Kiểu &amp; Ràng buộc</th><th>Ý nghĩa bảo vệ dữ liệu</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>users.id</code></td><td><code>bigint IDENTITY PK</code></td><td>Khóa chính tự tăng chuẩn SQL, không giả định ID luôn bắt đầu từ 1 sau rollback</td></tr>
+      <tr><td><code>users.email</code></td><td><code>text UNIQUE NOT NULL CHECK (btrim &gt; 0)</code></td><td>Không trùng email, chặn giá trị rỗng hoặc toàn dấu cách</td></tr>
+      <tr><td><code>users.password_hash</code></td><td><code>text NOT NULL</code></td><td>Lưu chuỗi băm <code>scrypt$16384$salt$hash</code>, không bao giờ lưu plaintext</td></tr>
+      <tr><td><code>tasks.user_id</code></td><td><code>bigint NOT NULL FK → users(id)</code></td><td>Mỗi task bắt buộc gắn với một user tồn tại; <code>ON DELETE CASCADE</code></td></tr>
+      <tr><td><code>tasks.title</code></td><td><code>text NOT NULL CHECK (btrim &gt; 0, len ≤ 200)</code></td><td><code>NOT NULL</code> không tự cấm chuỗi rỗng nên bổ sung <code>btrim(title)</code></td></tr>
+      <tr><td><code>tasks.description</code></td><td><code>text DEFAULT '' CHECK (len ≤ 2000)</code></td><td>Mô tả tùy chọn, giới hạn kích thước bản ghi</td></tr>
+      <tr><td><code>tasks.due_date</code></td><td><code>date</code> (nullable)</td><td>Hỗ trợ thử thách truy vấn công việc quá hạn</td></tr>
+      <tr><td><code>tasks.done</code></td><td><code>boolean NOT NULL DEFAULT false</code></td><td>Mặc định chưa hoàn thành khi thêm mới</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3.3. Thiết kế chỉ mục (Index) và thử thách <code>due_date</code></h2>
+  <p>Schema tạo 2 chỉ mục phù hợp trực tiếp với các mẫu truy vấn chính của ứng dụng:</p>
+  <pre><code>-- Lọc danh sách theo chủ sở hữu và trạng thái hoàn thành
+CREATE INDEX IF NOT EXISTS idx_tasks_user_done ON tasks(user_id, done);
+
+-- Partial index cho công việc quá hạn (chỉ index dòng chưa xong &amp; có due_date)
+CREATE INDEX IF NOT EXISTS idx_tasks_user_overdue
+  ON tasks(user_id, due_date)
+  WHERE done = false AND due_date IS NOT NULL;</code></pre>
+  <p>
+    <strong>Chi phí &amp; cách kiểm chứng:</strong> Mỗi index chiếm thêm dung lượng và tăng nhẹ chi phí khi <code>INSERT/UPDATE</code>. Với bảng nhỏ (vài dòng), bộ tối ưu của PostgreSQL vẫn thường chọn <code>Seq Scan</code> vì rẻ hơn đọc index. Do đó, file <code>db/04-lab-exercises.sql</code> sinh <strong>50.000 dòng dữ liệu giả</strong> trong một transaction (<code>BEGIN … ANALYZE … EXPLAIN ANALYZE … ROLLBACK</code>) để đo thực tế kế hoạch thực thi mà không làm bẩn dữ liệu lab.
+  </p>
+</section>
+
+<!-- PAGE 6: CLOUD SERVICES SELECTION -->
+<section class="page-break">
+  <h1>4. Các Dịch Vụ Cloud Microsoft Azure và Lý Do Lựa Chọn</h1>
+
+  <h2>4.1. Lựa chọn region <code>southeastasia</code> (Singapore)</h2>
+  <p>
+    Nhóm chọn region <strong>Southeast Asia (Singapore)</strong> vì có khoảng cách địa lý gần Việt Nam nhất trong các region chính của Microsoft Azure, giúp giảm độ trễ mạng (RTT) khi người dùng và giảng viên truy cập URL công khai. Đồng thời, region này hỗ trợ đầy đủ cả Azure Container Apps và Azure Database for PostgreSQL Flexible Server phiên bản 17.
+  </p>
+
+  <h2>4.2. So sánh tự cài DB trên VM vs Managed Database</h2>
+  <table>
+    <thead>
+      <tr><th>Hạng mục vận hành</th><th>Tự cài PostgreSQL trên VM</th><th>Azure DB for PostgreSQL Flexible Server</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Hạ tầng vật lý &amp; OS</td><td>Nhà cung cấp hạ tầng; nhóm tự vá OS</td><td>Microsoft Azure quản lý hạ tầng và OS</td></tr>
+      <tr><td>Cài đặt &amp; cập nhật engine</td><td>Nhóm tự cài, bảo trì và cấu hình backup</td><td>Dịch vụ hỗ trợ sẵn engine 17 và backup tự động 7 ngày</td></tr>
+      <tr><td>Schema, dữ liệu, truy vấn</td><td>Nhóm chịu trách nhiệm</td><td><strong>Nhóm vẫn chịu trách nhiệm</strong></td></tr>
+      <tr><td>Quyền <code>app_user</code> &amp; secret</td><td>Nhóm cấu hình</td><td><strong>Nhóm vẫn cấu hình</strong></td></tr>
+      <tr><td>Chi phí quản trị cho nhóm nhỏ</td><td>Tốn thời gian vận hành &amp; vá lỗi</td><td>Nhanh gọn, phù hợp quy mô 10 tuần</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Kết luận:</strong> Nhóm chọn mô hình <strong>Managed Database</strong> để tập trung vào thiết kế schema, phân quyền, bảo mật kết nối và kiểm thử khôi phục. “Managed” không có nghĩa nhà cung cấp chịu thay trách nhiệm phân quyền hay xóa nhầm dữ liệu — đó vẫn là nhiệm vụ của ứng dụng và nhóm vận hành.
+  </p>
+
+  <h2>4.3. Danh mục dịch vụ Azure sử dụng</h2>
+  <table>
+    <thead>
+      <tr><th>Thành phần</th><th>Dịch vụ Azure</th><th>Cấu hình đề xuất</th><th>Lý do lựa chọn</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Compute &amp; Ingress</td><td>Azure Container Apps (Consumption)</td><td>0.25 vCPU, 0.5 GiB RAM, <code>min=1, max=2</code></td><td>Chạy trực tiếp Docker image, có sẵn HTTPS FQDN, liveness/readiness probe, dễ scale và quản lý secret</td></tr>
+      <tr><td>Database</td><td>PostgreSQL Flexible Server</td><td>Phiên bản 17, <code>B_Standard_B1ms</code>, 32 GB, backup 7d</td><td>Cùng engine với Docker lab local, hỗ trợ TLS, backup tự động; phù hợp gói Azure for Students</td></tr>
+      <tr><td>Observability</td><td>Azure Log Analytics Workspace</td><td>PerGB2018, retention 30 ngày</td><td>Thu thập tập trung stdout/stderr JSON logs và kết hợp metric CPU/Memory/Requests</td></tr>
+      <tr><td>Kiểm soát chi phí</td><td>Azure Consumption Budget</td><td>$20/tháng, cảnh báo 80% qua email</td><td>Giám sát sát ngân sách credit sinh viên trong quá trình triển khai và chấm bài</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PAGE 7: DOCKERIZATION & LOCAL DEPLOYMENT -->
+<section class="page-break">
+  <h1>5. Đóng Gói Docker và Triển Khai Cục Bộ</h1>
+
+  <h2>5.1. Thiết kế <code>Dockerfile</code> multi-stage</h2>
+  <p>
+    <code>Dockerfile</code> tại thư mục gốc đóng gói cả backend Express và giao diện tĩnh frontend trong một image nhỏ gọn dựa trên <code>node:22-alpine</code>. Các nguyên tắc bảo mật và vận hành được áp dụng gồm: tách stage cài dependency production (<code>--omit=dev</code>), chạy dưới tài khoản không đặc quyền (<code>USER node</code>), kèm file <code>.dockerignore</code> loại trừ <code>.env</code>, <code>.git</code>, <code>*.dump</code>, và tích hợp chỉ thị <code>HEALTHCHECK</code> gọi trực tiếp <code>/health</code>.
+  </p>
+  <pre><code>FROM node:22-alpine AS deps
+WORKDIR /app/backend
+COPY backend/package*.json ./
+RUN npm install --omit=dev
+
+FROM node:22-alpine AS runtime
+ENV NODE_ENV=production PORT=8080 APP_VERSION=v1.0
+WORKDIR /app
+COPY --from=deps /app/backend/node_modules ./backend/node_modules
+COPY backend/package.json ./backend/package.json
+COPY backend/src ./backend/src
+COPY frontend ./frontend
+COPY db/01-schema.sql ./db/01-schema.sql
+USER node
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||8080)+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "backend/src/server.js"]</code></pre>
+
+  <h2>5.2. Cấu hình <code>docker-compose.yml</code> và bẫy <code>localhost</code></h2>
+  <p>
+    Trong file <code>docker-compose.yml</code>, dịch vụ <code>app</code> và <code>db</code> (<code>postgres:17</code>) nằm chung mạng bridge <code>ctm-net</code>. Bảng dưới giải thích rõ vì sao địa chỉ kết nối thay đổi theo nơi chạy client:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Nơi chạy client</th><th>Nơi chạy PostgreSQL</th><th>Địa chỉ kết nối đúng</th><th>Lý do</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Laptop (<code>psql</code> / GUI)</td><td>Container publish cổng</td><td><code>127.0.0.1:55432</code></td><td>Chỉ bind loopback để không mở DB ra mạng LAN/Wi-Fi</td></tr>
+      <tr><td>Container <code>app</code></td><td>Service <code>db</code> trong Compose</td><td><code>db:5432</code></td><td><code>localhost</code> bên trong container <code>app</code> không trỏ tới container <code>db</code></td></tr>
+      <tr><td>Azure Container Apps</td><td>PostgreSQL Flexible Server</td><td><code>&lt;PG_FQDN&gt;:5432</code></td><td>Endpoint dịch vụ qua TLS <code>verify-full</code></td></tr>
+    </tbody>
+  </table>
+  <p>
+    Container <code>db</code> gắn named volume <code>cdb-study-data:/var/lib/postgresql/data</code>, đồng thời mount <code>db/01-schema.sql</code> và <code>db/docker-init/02-init-app-user.sh</code> (chỉ chạy lần đầu khi volume rỗng) để khởi tạo ngay schema và role ít quyền <code>app_user</code>.
+  </p>
+</section>
+
+<!-- PAGE 8: SECURITY, SECRETS & CONNECTION POOL -->
+<section class="page-break">
+  <h1>6. Quản Lý Cấu Hình, Secret, Bảo Mật và Phân Quyền</h1>
+
+  <h2>6.1. Ba lớp kiểm tra kết nối và phân quyền</h2>
+  <table>
+    <thead>
+      <tr><th>Lớp kiểm tra</th><th>Triển khai thực tế trong dự án</th><th>Rủi ro được giảm thiểu</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. Mạng &amp; Firewall</td><td>Local chỉ bind <code>127.0.0.1:55432</code>. Azure mở cổng 443 HTTPS cho ứng dụng, cổng 5432 giới hạn theo firewall rule (ghi chú <code>shortcut:</code> nâng cấp VNet/Private Endpoint cho production).</td><td>Giảm bề mặt tấn công từ Internet công cộng</td></tr>
+      <tr><td>2. Xác thực &amp; Mã hóa</td><td>Mật khẩu user băm bằng <code>crypto.scrypt</code> + salt 16 byte, so sánh hằng thời gian <code>timingSafeEqual</code>. Token ký HMAC-SHA256 có hạn dùng. Kết nối DB cloud hỗ trợ <code>DB_SSL_MODE=verify-full</code> với chứng chỉ CA.</td><td>Chống lộ mật khẩu, chống giả mạo token và nghe lén đường truyền</td></tr>
+      <tr><td>3. Phân quyền DB &amp; App</td><td>Backend kết nối bằng <code>app_user</code> (<code>NOSUPERUSER NOCREATEDB NOCREATEROLE</code>, chỉ CRUD bảng &amp; sequence). Mọi truy vấn task luôn kèm <code>WHERE user_id = $1</code> lấy từ token đã xác minh.</td><td>Chặn xóa bảng nhầm và chặn user này xem/sửa dữ liệu user khác (IDOR)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6.2. Quản lý biến môi trường và phòng chống lộ secret</h2>
+  <ul>
+    <li>File <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.dump</code> và <code>terraform.tfvars</code> đều được loại trừ trong <code>.gitignore</code>.</li>
+    <li>Repository chỉ lưu <code>.env.example</code> và <code>terraform.tfvars.example</code> với giá trị giữ chỗ <code>CHANGE_ME_*</code>.</li>
+    <li>Trên Azure Container Apps, <code>JWT_SECRET</code> và <code>DB_PASSWORD</code> được lưu dưới dạng <strong>secret</strong> và tham chiếu bằng <code>secretref:*</code>.</li>
+    <li>Toàn bộ truy vấn SQL dùng <strong>parameterized queries</strong> (<code>$1, $2, ...</code>), loại bỏ hoàn toàn việc nối chuỗi input vào SQL.</li>
+    <li>Middleware log cấu trúc JSON chỉ ghi <code>requestId</code>, <code>method</code>, <code>path</code>, <code>status</code>, <code>durationMs</code> — không ghi header <code>Authorization</code> hay body chứa mật khẩu.</li>
+  </ul>
+
+  <h2>6.3. Tính toán Connection Pool</h2>
+  <p>
+    Backend cấu hình <code>pg.Pool</code> với <code>DB_POOL_MAX = 10</code>, <code>connectionTimeoutMillis = 5000</code> và <code>statement_timeout = 5000</code>. Với cấu hình Azure Container Apps tối đa <code>max_replicas = 2</code>, tổng kết nối ứng dụng tối đa là:
+  </p>
+  <p style="text-align:center;font-size:11pt;font-weight:700;color:#0f5cc0;">
+    2 replicas × 10 kết nối/pool = 20 kết nối đồng thời (chưa tính quản trị &amp; migration)
+  </p>
+  <p>
+    Con số này nằm thoải mái dưới giới hạn mặc định của Azure PostgreSQL Flexible Server <code>B_Standard_B1ms</code> (khoảng 50 kết nối), vẫn chừa đủ chỗ cho kết nối quản trị, migration và tác vụ giám sát.
+  </p>
+</section>
+
+<!-- PAGE 9: DATABASE LABS, PERSISTENCE, BACKUP/RESTORE, RPO & RTO -->
+<section class="page-break">
+  <h1>7. Lab Database: Lưu Bền Vững, Backup/Restore, RPO &amp; RTO</h1>
+
+  <h2>7.1. Lab A — Schema, CRUD, ràng buộc và Transaction Rollback</h2>
+  <p>
+    File <code>db/04-lab-exercises.sql</code> bao phủ toàn bộ thao tác thực hành của Lab A: kiểm tra <code>JOIN</code> đọc dữ liệu, <code>UPDATE ... RETURNING</code>, <code>DELETE</code> có điều kiện, thử lỗi ràng buộc <code>UNIQUE</code> (mã lỗi <code>23505</code>) và <code>CHECK</code> với chuỗi toàn khoảng trắng (mã lỗi <code>23514</code>), minh họa <code>BEGIN → UPDATE → SELECT → ROLLBACK → SELECT</code> và quan sát <code>EXPLAIN ANALYZE</code> trên bảng nhỏ lẫn bảng 50.000 dòng tổng hợp.
+  </p>
+
+  <h2>7.2. Lab B — Kiểm chứng lưu bền vững khi thay container</h2>
+  <p>
+    Script <code>scripts/lab-db-persistence.sh</code> tự động hóa quy trình:
+  </p>
+  <ol>
+    <li>Chụp trạng thái bảng <code>tasks</code> trước khi thay container.</li>
+    <li>Dừng và xóa container <code>cdb-study</code> (<strong>giữ nguyên</strong> named volume <code>cdb-study-data</code>).</li>
+    <li>Tạo container PostgreSQL 17 mới gắn lại đúng volume <code>cdb-study-data</code> và đợi <code>pg_isready</code>.</li>
+    <li>Truy vấn lại bảng <code>tasks</code> và kiểm tra role <code>app_user</code> vẫn tồn tại với cờ <code>rolsuper = false</code>.</li>
+  </ol>
+  <p>
+    <strong>Giới hạn quan trọng:</strong> Named volume chỉ tách vòng đời dữ liệu khỏi container. Nó <em>không</em> thay thế backup, <em>không</em> hoàn tác được lệnh <code>DELETE</code> nhầm đã commit, và không bảo vệ dữ liệu nếu toàn bộ máy chủ chứa volume gặp sự cố vật lý.
+  </p>
+
+  <h2>7.3. Lab C — Sao lưu, khôi phục và mục tiêu RPO / RTO</h2>
+  <p>
+    Script <code>scripts/lab-db-backup-restore.sh</code> (chạy bằng bash/WSL để bảo toàn byte nhị phân) thực hiện <code>pg_dump -Fc</code>, tạo database mới <code>studydb_restore_&lt;ts&gt;</code>, khôi phục bằng <code>pg_restore --exit-on-error</code>, đo thời gian khôi phục và đối chiếu cả <strong>số dòng lẫn nội dung từng bản ghi</strong>.
+  </p>
+
+  <figure>
+    <img src="rpo-rto.png" alt="Minh họa RPO 5 phút và RTO 15 phút" />
+    <figcaption>Hình 4. Minh họa khái niệm RPO và RTO (mốc học tập: backup 09:55, sự cố 10:00, phục vụ lại 10:15).</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>Phân biệt Backup và Replication:</strong> Replication sao chép thay đổi sang replica (nên lỗi <code>DELETE</code> nhầm cũng có thể bị sao chép theo). Chỉ bản backup hoặc cơ chế PITR (nền tảng backup + nhật ký WAL) mới giúp quay lại trạng thái trước lỗi. Một file <code>pg_dump</code> đơn lẻ không tự cung cấp PITR.
+  </div>
+</section>
+
+<!-- PAGE 10: BONUS AUTOMATION (CI/CD + TERRAFORM) -->
+<section class="page-break">
+  <h1>8. Tự Động Hóa: CI/CD GitHub Actions &amp; Terraform IaC</h1>
+
+  <h2>8.1. Pipeline CI/CD tự động (<code>.github/workflows/ci-cd.yml</code>)</h2>
+  <p>Pipeline đáp ứng tiêu chí điểm cộng <strong>+0,5 điểm</strong>, gồm 3 giai đoạn nối tiếp:</p>
+  <ol>
+    <li><strong>Stage 1 — Automated Tests:</strong> trên mỗi <code>push</code> hoặc <code>pull_request</code> vào nhánh <code>main</code>, cài đặt dependency backend trên Node 22 và chạy <code>npm test</code>.</li>
+    <li><strong>Stage 2 — Build &amp; Push Docker Image:</strong> khi test pass trên sự kiện <code>push</code>, build image bằng Docker Buildx kèm cache GitHub Actions và đẩy lên GitHub Container Registry (<code>ghcr.io</code>) với tag phiên bản (git tag hoặc <code>sha-*</code>, không dùng <code>latest</code>).</li>
+    <li><strong>Stage 3 — Deploy Azure Container Apps (tùy chọn):</strong> chỉ kích hoạt khi gắn tag release <code>v*</code> và bật biến <code>AZURE_DEPLOY_ENABLED=true</code> kèm GitHub Secret <code>AZURE_CREDENTIALS</code>, cập nhật image mới bằng <code>az containerapp update</code>.</li>
+  </ol>
+
+  <h2>8.2. Infrastructure as Code bằng Terraform (<code>infra/terraform/</code>)</h2>
+  <p>
+    Đáp ứng tiêu chí điểm cộng <strong>+0,5 điểm</strong>, toàn bộ hạ tầng Azure được khai báo lặp lại được qua 5 file: <code>versions.tf</code>, <code>variables.tf</code>, <code>main.tf</code>, <code>outputs.tf</code> và <code>terraform.tfvars.example</code>. Tài nguyên do Terraform quản lý gồm:
+  </p>
+  <ul>
+    <li><code>azurerm_resource_group.main</code> — gom toàn bộ tài nguyên để dọn sạch bằng một lệnh <code>terraform destroy</code>.</li>
+    <li><code>azurerm_log_analytics_workspace.main</code> — lưu log ứng dụng 30 ngày.</li>
+    <li><code>azurerm_postgresql_flexible_server.db</code> + database <code>studydb</code> — PostgreSQL 17, <code>B_Standard_B1ms</code>, 32 GB, backup 7 ngày.</li>
+    <li><code>azurerm_container_app_environment.main</code> &amp; <code>azurerm_container_app.web</code> — HTTPS ingress cổng 8080, liveness/readiness probe <code>/health</code>, secret tách riêng.</li>
+    <li><code>azurerm_consumption_budget_resource_group.monthly</code> — cảnh báo email khi chi phí chạm 80% của $20/tháng.</li>
+  </ul>
+
+  <h2>8.3. Script Azure CLI (<code>scripts/deploy-azure.ps1</code>)</h2>
+  <p>
+    Với thành viên muốn triển khai nhanh không cần cài Terraform, nhóm cung cấp script PowerShell chạy <strong>mặc định ở chế độ dry-run</strong> (chỉ in cấu hình, không tốn tiền). Chỉ khi truyền cờ <code>-Execute</code> kèm các biến môi trường bí mật (<code>DB_ADMIN_PASSWORD</code>, <code>APP_DB_PASSWORD</code>, <code>JWT_SECRET</code>), script mới tạo tài nguyên thật.
+  </p>
+  <pre><code>[DRY-RUN] Thêm cờ -Execute để thực sự tạo tài nguyên Azure (có thể phát sinh chi phí).
+ResourceGroup : rg-cloud-task-manager (southeastasia)
+PostgreSQL 17 : ctmnhom03-pg (B_Standard_B1ms, 32GB, backup 7d)
+Log Analytics : ctmnhom03-logs
+Container App : ctmnhom03-app (ctmnhom03-env) -> ghcr.io/example/cloud-task-manager:v1.0</code></pre>
+</section>
+
+<!-- PAGE 11: OBSERVABILITY & TEST RESULTS -->
+<section class="page-break">
+  <h1>9. Giám Sát, Log và Kết Quả Kiểm Thử</h1>
+
+  <h2>9.1. Cơ chế giám sát (Observability)</h2>
+  <ul>
+    <li><strong>Health endpoint:</strong> <code>GET /health</code> ping database (<code>SELECT 1</code>), trả độ trễ DB, phiên bản ứng dụng và uptime; tự trả HTTP <code>503</code> nếu DB ngắt kết nối.</li>
+    <li><strong>Application metrics:</strong> <code>GET /api/metrics</code> trả tổng số request, số phản hồi lỗi HTTP ≥ 400, độ trễ trung bình, RAM (RSS &amp; Heap) và trạng thái <code>pg.Pool</code> (<code>totalCount</code>, <code>idleCount</code>, <code>waitingCount</code>).</li>
+    <li><strong>Structured JSON logs:</strong> mỗi request in một dòng JSON ra stdout (gồm <code>requestId</code>, <code>method</code>, <code>path</code>, <code>status</code>, <code>durationMs</code>), tương thích trực tiếp với Azure Log Analytics.</li>
+    <li><strong>Giám sát DB:</strong> câu lệnh <code>SELECT datname, state, count(*) FROM pg_stat_activity GROUP BY datname, state;</code> trong <code>db/04-lab-exercises.sql</code>.</li>
+  </ul>
+
+  <h2>9.2. Bảng kết quả kiểm thử T1–T7</h2>
+  <table>
+    <thead>
+      <tr><th>Mã</th><th>Tình huống</th><th>Kết quả mong đợi</th><th>Trạng thái hiện tại</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>U1</td><td>Hash/verify password &amp; token HMAC</td><td>Đúng mật khẩu khớp; sai/giả mạo token bị từ chối</td><td class="status-pass">PASS (local <code>npm test</code>)</td></tr>
+      <tr><td>T1</td><td>Mở URL trang chủ <code>/</code></td><td>HTTP 200, hiển thị giao diện web</td><td class="status-pass">PASS local (chờ URL cloud)</td></tr>
+      <tr><td>T2</td><td>Đăng ký, chặn trùng email, đăng nhập</td><td>Trả <code>201</code>, <code>409</code>, <code>200</code>, <code>401</code> đúng logic</td><td class="status-pass">PASS local (chờ PG thật)</td></tr>
+      <tr><td>T3</td><td>CRUD + lọc trạng thái + cô lập 2 user</td><td>Thêm/sửa/lọc/xóa đúng; user B bị chặn <code>404</code></td><td class="status-pass">PASS local (chờ PG thật)</td></tr>
+      <tr><td>T4</td><td>Khởi động lại app / thay container DB</td><td>Dữ liệu vẫn còn trong volume / cloud DB</td><td class="status-wait">Chờ Docker &amp; Azure</td></tr>
+      <tr><td>T5</td><td>Gọi <code>GET /health</code></td><td><code>200 ok</code> khi DB sống, <code>503 degraded</code> khi lỗi</td><td class="status-pass">PASS local (cả 2 nhánh)</td></tr>
+      <tr><td>T6</td><td>Gửi dữ liệu sai (title rỗng, ngày sai)</td><td>HTTP <code>400</code>/<code>401</code>, server không dừng</td><td class="status-pass">PASS local</td></tr>
+      <tr><td>T7</td><td>Xem log request &amp; metrics</td><td>Log JSON có <code>requestId</code>, không lộ secret; <code>/api/metrics</code> hoạt động</td><td class="status-pass">PASS local (chờ ảnh Azure)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:9pt;color:#475569;">Kết quả chạy thực tế lệnh <code>npm test</code> (Node.js v24.13.0): <strong>2/2 pass, 0 fail, thời gian 1541.9 ms</strong>.</p>
+
+  <h2>9.3. Kết quả kiểm thử tải cục bộ (<code>scripts/load-test.js</code>)</h2>
+  <p>
+    Đo thực tế trên máy Windows (Node.js v24.13.0) chống lại <code>GET /health</code> với fake in-memory DB nhằm đánh giá overhead tầng HTTP/Express. <em>Lưu ý: chưa bao gồm độ trễ mạng Internet và PostgreSQL thật — cần chạy lại trên URL cloud sau khi deploy.</em>
+  </p>
+  <table>
+    <thead>
+      <tr><th>Requests</th><th>Concurrency</th><th>HTTP 200 / Lỗi</th><th>Throughput</th><th>p50</th><th>p95</th><th>p99 / Max</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>200</td><td>20</td><td>200 / 0 (0%)</td><td>453.13 req/s</td><td>25.86 ms</td><td>93.47 ms</td><td>105.51 / 133.44 ms</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PAGE 12: COST ESTIMATE & CLEANUP -->
+<section class="page-break">
+  <h1>10. Dự Toán Chi Phí 1 Tháng và Hướng Dẫn Dọn Tài Nguyên</h1>
+
+  <h2>10.1. Giả định ước tính chi phí</h2>
+  <ul>
+    <li>Không ước tính chung chung theo “số người dùng” — giả định cụ thể: <strong>~10.000–50.000 HTTP requests/tháng</strong>, tải nhẹ của nhóm 5 sinh viên và giảng viên chấm bài.</li>
+    <li>Thời gian bật dịch vụ: <strong>730 giờ/tháng</strong> (chạy liên tục 24/7 trong 1 tháng chấm bài) tại region <strong>Southeast Asia</strong>.</li>
+    <li>Dung lượng database thực ≤ 1 GB (cấp phát tối thiểu <strong>32 GB</strong> SSD trên Flexible Server), backup retention 7 ngày, <strong>tắt HA Multi-AZ</strong> để tiết kiệm chi phí học tập.</li>
+    <li>Đơn giá mang tính tham khảo cho kế hoạch học tập — nhóm cần kiểm tra lại trên Azure Pricing Calculator tại thời điểm triển khai.</li>
+  </ul>
+
+  <h2>10.2. Bảng dự toán hàng tháng</h2>
+  <table>
+    <thead>
+      <tr><th>Thành phần</th><th>Dịch vụ Azure</th><th>Cấu hình</th><th>Chi phí ước tính/tháng</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Compute</td><td>Container Apps (Consumption)</td><td>0.25 vCPU, 0.5 GiB RAM, <code>min=1, max=2</code></td><td>~$0 – $5 (phần lớn nằm trong free grant)</td></tr>
+      <tr><td>Database</td><td>PostgreSQL Flexible Server</td><td><code>B_Standard_B1ms</code> (1 vCore, 2 GiB RAM), 730h</td><td>~$12 – $14</td></tr>
+      <tr><td>Storage</td><td>SSD Storage đi kèm DB</td><td>32 GB (minimum)</td><td>~$3.5 – $4</td></tr>
+      <tr><td>Backup</td><td>Automated Backup</td><td>7 ngày retention (trong gói 32 GB)</td><td>$0</td></tr>
+      <tr><td>Observability</td><td>Azure Log Analytics</td><td>&lt; 5 GB ingestion/tháng (free tier)</td><td>$0</td></tr>
+      <tr><td>Network / TLS</td><td>Managed HTTPS + Egress</td><td>&lt; 5 GB egress/tháng</td><td>~$0 – $0.5</td></tr>
+      <tr><th colspan="3">Tổng ước tính (bật 24/7 cả tháng)</th><th>~$15.5 – $23.5 / tháng</th></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Tối ưu cho tài khoản Azure for Students ($100/năm):</strong> nếu chỉ bật DB trong tuần chấm bài (~168 giờ) hoặc tạm dừng (<code>Stop</code>) PostgreSQL khi không dùng, chi phí thực tế chỉ khoảng <strong>$4 – $7</strong>. Nhóm đặt Budget Alert <strong>$20/tháng</strong> cảnh báo email ở ngưỡng 80% ($16). Lưu ý: cảnh báo ngân sách <em>không tự động tắt tài nguyên</em>.
+  </p>
+
+  <h2>10.3. Quy trình dọn tài nguyên sau khi chấm</h2>
+  <ol>
+    <li>Lưu lại toàn bộ ảnh chụp minh chứng (T1–T7, Log Analytics, Cost Analysis) và file dump sao lưu cần thiết (không commit <code>*.dump</code> lên Git).</li>
+    <li>Kiểm tra danh sách tài nguyên trong Resource Group:
+      <pre><code>.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager</code></pre>
+    </li>
+    <li>Xóa toàn bộ tài nguyên (Compute, PostgreSQL, Storage/Backup, Log Analytics, Budget):
+      <pre><code>.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager -ConfirmDelete
+# Hoặc nếu dùng Terraform: cd infra/terraform &amp;&amp; terraform destroy</code></pre>
+    </li>
+    <li>Xác nhận <code>az group exists --name rg-cloud-task-manager</code> trả về <code>false</code> và rà soát Cost Management sau 24 giờ.</li>
+  </ol>
+</section>
+
+<!-- PAGE 13: CHALLENGES, LESSONS & §14.1 Q&A -->
+<section class="page-break">
+  <h1>11. Khó Khăn, Bài Học Kinh Nghiệm và Đáp Án Tự Kiểm Tra</h1>
+
+  <h2>11.1. Khó khăn gặp phải và cách xử lý</h2>
+  <table>
+    <thead>
+      <tr><th>Khó khăn / Rủi ro kỹ thuật</th><th>Nguyên nhân &amp; cách xử lý</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Máy Windows chưa cài Docker Engine và <code>psql</code></td><td>Tách rõ phần kiến trúc/DB để kiểm thử tự động toàn bộ tầng HTTP/Auth/CRUD/Validation bằng Node.js <code>node --test</code> kèm in-memory DB double, đồng thời chuẩn bị script bash/Docker Compose sẵn sàng chạy trên máy có Docker/WSL.</td></tr>
+      <tr><td>Bẫy <code>localhost</code> trong container</td><td>Quy ước biến <code>DB_HOST=db</code> trong <code>docker-compose.yml</code> và <code>127.0.0.1:55432</code> khi truy cập từ laptop; bổ sung hướng dẫn kiểm tra 3 lớp (mạng → xác thực → quyền).</td></tr>
+      <tr><td>Khác biệt binary redirect trên PowerShell</td><td>Chạy <code>scripts/lab-db-backup-restore.sh</code> bằng bash/zsh/WSL thay vì PowerShell để tránh hỏng file dump nhị phân <code>pg_dump -Fc</code>.</td></tr>
+      <tr><td>Nguy cơ lộ mật khẩu qua Git, log hoặc seed demo</td><td>Dùng <code>.gitignore</code> chặn <code>.env</code>/<code>*.dump</code>, băm mật khẩu bằng <code>scrypt</code>, không hardcode mật khẩu trong <code>seed.js</code> (lấy từ <code>DEMO_USER_PASSWORD</code>) và lọc thông tin nhạy cảm khỏi JSON log.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.2. Tóm tắt đáp án 10 câu hỏi tự kiểm tra (<code>Cloud-Database.pdf</code> §14.1)</h2>
+  <ol>
+    <li><strong>Managed DB có tự quyết định quyền user app?</strong> Không — backend và quyền DB vẫn phải kiểm tra chủ sở hữu dữ liệu.</li>
+    <li><strong>Vì sao dữ liệu còn sau khi xóa container?</strong> Nhờ named volume <code>cdb-study-data</code> có vòng đời độc lập.</li>
+    <li><strong>Container app gọi DB khác bằng <code>localhost</code>?</strong> Sai — dùng service name (<code>db:5432</code>) hoặc endpoint cloud.</li>
+    <li><strong>Replication có cứu mọi lần <code>DELETE</code> nhầm?</strong> Không — lệnh xóa có thể lan sang replica; cần backup/PITR.</li>
+    <li><strong><code>ROLLBACK</code> lấy lại dữ liệu commit hôm qua?</strong> Không — chỉ hủy thay đổi chưa commit trong transaction hiện tại.</li>
+    <li><strong>Tạo index vẫn thấy <code>Seq Scan</code>?</strong> Bình thường với bảng nhỏ vì quét tuần tự rẻ hơn; cần kiểm chứng trên tập lớn hơn.</li>
+    <li><strong>Backup 00:00, lỗi 18:00, đạt RPO 5 phút?</strong> Không — có thể mất tới 18 giờ dữ liệu.</li>
+    <li><strong>4 instance × pool tối đa 20 kết nối?</strong> Tối đa 80 kết nối app, chưa tính quản trị và tác vụ khác.</li>
+    <li><strong>Số dòng giống nhau có chứng minh 2 DB y hệt?</strong> Không — nội dung, constraint, index, sequence và quyền có thể khác.</li>
+    <li><strong>Lab Docker local đủ kết luận triển khai cloud?</strong> Chưa — cần kết nối backend tới tài nguyên cloud thật và kiểm chứng.</li>
+  </ol>
+</section>
+
+<!-- PAGE 14: CHECKLIST & REFERENCES -->
+<section class="page-break">
+  <h1>12. Checklist Trước Khi Nộp và Tài Liệu Tham Khảo</h1>
+
+  <h2>12.1. Checklist theo đề bài <code>Project-Cloud-Computing (2).pdf</code></h2>
+  <table>
+    <thead>
+      <tr><th>Tiêu chí kiểm tra</th><th>Trạng thái</th><th>Ghi chú hành động cuối cùng</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>URL công khai truy cập được</td><td class="status-wait">Chờ deploy</td><td>Chạy <code>deploy-azure.ps1 -Execute</code> hoặc <code>terraform apply</code> trước buổi chấm</td></tr>
+      <tr><td>Tài khoản demo và dữ liệu mẫu hoạt động</td><td class="status-pass">Sẵn sàng</td><td>Chạy <code>backend/src/seed.js</code> với <code>DEMO_USER_PASSWORD</code></td></tr>
+      <tr><td>Repository không chứa secret</td><td class="status-pass">Đạt</td><td><code>.gitignore</code> chặn <code>.env</code>, <code>*.dump</code>, <code>*.pem</code>, <code>terraform.tfvars</code></td></tr>
+      <tr><td>Docker image build và chạy thành công</td><td class="status-wait">Chờ Docker</td><td>Chạy <code>docker compose up -d --build</code> trên máy có Docker</td></tr>
+      <tr><td>Database lưu dữ liệu bền vững</td><td class="status-wait">Chờ Docker</td><td>Chạy <code>scripts/lab-db-persistence.sh</code> và chụp minh chứng</td></tr>
+      <tr><td><code>/health</code> trả về trạng thái hợp lệ</td><td class="status-pass">PASS local</td><td>Đã test cả <code>200 ok</code> và <code>503 degraded</code></td></tr>
+      <tr><td>Có log và ít nhất một thông tin monitoring</td><td class="status-pass">Sẵn sàng</td><td>JSON log + <code>/api/metrics</code> + Log Analytics workspace</td></tr>
+      <tr><td>Có sơ đồ kiến trúc đúng với hệ thống thực tế</td><td class="status-pass">Đạt</td><td><code>docs/architecture.png</code>, <code>erd.png</code>, <code>request-flow.png</code>, <code>rpo-rto.png</code></td></tr>
+      <tr><td><code>README.md</code> đủ để người khác triển khai lại</td><td class="status-pass">Đạt</td><td>Đầy đủ 10 mục hướng dẫn chi tiết</td></tr>
+      <tr><td>Báo cáo có kết quả kiểm thử &amp; ước tính chi phí</td><td class="status-pass">Đạt</td><td>Chương 9 và Chương 10 (14 trang, trong khoảng 10–20 trang)</td></tr>
+      <tr><td>Phương án dọn toàn bộ tài nguyên sau chấm</td><td class="status-pass">Đạt</td><td><code>scripts/cleanup-azure.ps1</code> và <code>terraform destroy</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>12.2. Tài liệu tham khảo</h2>
+  <ul>
+    <li>Tài liệu đề bài môn học: <code>Project-Cloud-Computing (2).pdf</code> và <code>Cloud-Database.pdf</code>.</li>
+    <li>PostgreSQL 17 Official Documentation — Constraints, Transactions, Indexes, Privileges, SSL Support, <code>pg_dump</code> / <code>pg_restore</code>.</li>
+    <li>Docker Documentation — Official <code>postgres:17</code> Image, Multi-stage Builds, Volumes &amp; Networking.</li>
+    <li>Microsoft Learn — Azure Container Apps, Azure Database for PostgreSQL Flexible Server, Azure Log Analytics &amp; Cost Management Budgets.</li>
+    <li>HashiCorp Terraform AzureRM Provider v4 Documentation.</li>
+    <li>GitHub Actions Documentation — Build and Push Docker Images to GHCR.</li>
+  </ul>
+
+  <h2>12.3. Phụ lục — Lệnh vận hành nhanh</h2>
+  <pre><code># Kiểm thử tự động backend (Node.js &gt;= 20, không cần Docker)
+cd backend &amp;&amp; npm install &amp;&amp; npm test
+
+# Chạy ứng dụng local bằng Docker Compose (PostgreSQL 17 + app_user)
+cp .env.example .env &amp;&amp; docker compose up -d --build
+
+# Lab B (persistence) &amp; Lab C (backup/restore) trên bash/WSL
+bash scripts/lab-db-persistence.sh
+bash scripts/lab-db-backup-restore.sh
+
+# Kiểm thử tải HTTP (bonus)
+node scripts/load-test.js http://127.0.0.1:8080/health 200 20
+
+# Xem trước triển khai &amp; dọn dẹp Azure
+.\scripts\deploy-azure.ps1 -ContainerImage "ghcr.io/&lt;user&gt;/cloud-task-manager:v1.0"
+.\scripts\cleanup-azure.ps1 -ResourceGroup rg-cloud-task-manager</code></pre>
+</section>
+
+</body>
+</html>

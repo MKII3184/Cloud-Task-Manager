@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:17
+    container_name: cdb-study
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-studydb}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_DB_USER: ${DB_USER:-app_user}
+      APP_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      # Bind only to loopback on laptop to avoid exposing DB on LAN/Wi-Fi
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - cdb-study-data:/var/lib/postgresql/data
+      - ./db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/docker-init/02-init-app-user.sh:/docker-entrypoint-initdb.d/02-init-app-user.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-studydb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ctm-net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nhom03/cloud-task-manager:v1.0
+    container_name: ctm-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-8080}
+      APP_VERSION: ${APP_VERSION:-v1.0}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      TOKEN_TTL_SECONDS: ${TOKEN_TTL_SECONDS:-86400}
+      # Inside Compose network, reach PostgreSQL by service name `db`, NOT localhost
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-studydb}
+      DB_USER: ${DB_USER:-app_user}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+      DB_TIMEOUT_MS: ${DB_TIMEOUT_MS:-5000}
+      DB_SSL_MODE: disable
+    ports:
+      - "8080:8080"
+    networks:
+      - ctm-net
+
+volumes:
+  cdb-study-data:
+    name: cdb-study-data
+
+networks:
+  ctm-net:
+    driver: bridge

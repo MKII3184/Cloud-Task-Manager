@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#067647"/>
+    </marker>
+    <marker id="arr-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/>
+    </marker>
+  </defs>
+  <rect width="880" height="390" fill="#f8fafc" rx="12"/>
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Luồng Request Tạo Công Việc (POST /api/tasks)</text>
+
+  <!-- Lifelines headers -->
+  <rect x="70" y="55" width="160" height="42" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="150" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Trình duyệt (User)</text>
+  <rect x="355" y="55" width="180" height="42" rx="8" fill="#0f5cc0"/>
+  <text x="445" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Backend (Express)</text>
+  <rect x="650" y="55" width="165" height="42" rx="8" fill="#067647"/>
+  <text x="732" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PostgreSQL 17</text>
+
+  <!-- Lifelines -->
+  <line x1="150" y1="97" x2="150" y2="365" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="445" y1="97" x2="445" y2="365" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="732" y1="97" x2="732" y2="365" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <!-- Step 1 -->
+  <line x1="150" y1="130" x2="442" y2="130" stroke="#0f5cc0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="296" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">1. POST /api/tasks + Bearer token</text>
+
+  <!-- Step 2: self validation -->
+  <rect x="445" y="145" width="185" height="46" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="456" y="164" font-size="11" font-weight="600" fill="#1e40af">2. Xác thực JWT &amp; kiểm tra input</text>
+  <text x="456" y="181" font-size="10.5" fill="#334155">(title, description, due_date)</text>
+
+  <!-- Error branch -->
+  <rect x="45" y="198" width="595" height="44" rx="6" fill="#fef3f2" fill-opacity="0.65" stroke="#fecdca" stroke-dasharray="5 3"/>
+  <text x="58" y="214" font-size="10.5" font-weight="700" fill="#b42318">[Nhánh input không hợp lệ]</text>
+  <line x1="445" y1="227" x2="153" y2="227" stroke="#b42318" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr-err)"/>
+  <text x="299" y="220" text-anchor="middle" font-size="11" fill="#b42318">400 / 401 — Từ chối trước khi ghi DB</text>
+
+  <!-- Valid branch -->
+  <line x1="445" y1="274" x2="729" y2="274" stroke="#0f5cc0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="587" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">3. INSERT ($1..$4) bằng app_user</text>
+  <text x="587" y="290" text-anchor="middle" font-size="10" fill="#475569">Truy vấn tham số hóa · DB kiểm tra CHECK/FK</text>
+
+  <line x1="732" y1="316" x2="448" y2="316" stroke="#067647" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr-ok)"/>
+  <text x="589" y="309" text-anchor="middle" font-size="11" fill="#067647">4. Trả dòng task vừa tạo (RETURNING *)</text>
+
+  <line x1="445" y1="348" x2="153" y2="348" stroke="#067647" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr-ok)"/>
+  <text x="299" y="341" text-anchor="middle" font-size="11.5" font-weight="600" fill="#067647">5. HTTP 201 Created + JSON task</text>
+</svg>

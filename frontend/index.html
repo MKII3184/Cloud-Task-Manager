@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Task Manager — Quản Lý Công Việc Cá Nhân</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div>
+          <h1>Cloud Task Manager</h1>
+          <p class="subtitle">PostgreSQL 17 · Docker · Microsoft Azure</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="health-pill" class="health-pill" type="button" title="Nhấn để kiểm tra /health">
+          <span class="dot"></span>
+          <span id="health-text">Đang kiểm tra…</span>
+        </button>
+        <div id="user-controls" class="user-controls hidden">
+          <span id="user-email" class="user-email"></span>
+          <button id="logout-btn" class="btn btn-secondary btn-sm" type="button">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <section id="auth-view" class="auth-card" aria-label="Đăng nhập hoặc đăng ký tài khoản">
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true">Đăng nhập</button>
+        <button id="tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">Đăng ký</button>
+      </div>
+
+      <form id="auth-form" class="form-stack" novalidate>
+        <div>
+          <label for="auth-email">Email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="an@example.test" required />
+        </div>
+        <div>
+          <label for="auth-password">Mật khẩu</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Tối thiểu 8 ký tự" minlength="8" required />
+        </div>
+        <p id="auth-error" class="form-error hidden" role="alert"></p>
+        <button id="auth-submit" class="btn btn-primary" type="submit">Đăng nhập</button>
+      </form>
+
+      <p class="auth-note">
+        Tài khoản mẫu (khi đã chạy seed): <code>demo@example.test</code> — mật khẩu lấy từ biến môi trường <code>DEMO_USER_PASSWORD</code>.
+      </p>
+    </section>
+
+    <section id="app-view" class="hidden" aria-label="Danh sách công việc">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Tổng công việc</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Chưa hoàn thành</span>
+          <strong id="stat-pending" class="stat-value stat-pending">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Đã hoàn thành</span>
+          <strong id="stat-done" class="stat-value stat-done">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Quá hạn</span>
+          <strong id="stat-overdue" class="stat-value stat-overdue">0</strong>
+        </article>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="create-heading">
+          <h2 id="create-heading">Thêm công việc mới</h2>
+          <form id="create-task-form" class="form-stack" novalidate>
+            <div>
+              <label for="task-title">Tên công việc *</label>
+              <input id="task-title" type="text" maxlength="200" placeholder="Ví dụ: Hoàn thành Lab backup/restore" required />
+            </div>
+            <div>
+              <label for="task-description">Mô tả</label>
+              <textarea id="task-description" rows="3" maxlength="2000" placeholder="Ghi chú chi tiết (không bắt buộc)"></textarea>
+            </div>
+            <div>
+              <label for="task-due-date">Thời hạn</label>
+              <input id="task-due-date" type="date" />
+            </div>
+            <p id="create-error" class="form-error hidden" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Thêm công việc</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="list-heading">
+          <div class="list-header">
+            <h2 id="list-heading">Công việc của tôi</h2>
+            <div class="filter-bar">
+              <div class="filter-chips" role="group" aria-label="Lọc theo trạng thái">
+                <button class="chip active" type="button" data-status="all">Tất cả</button>
+                <button class="chip" type="button" data-status="pending">Chưa hoàn thành</button>
+                <button class="chip" type="button" data-status="done">Đã hoàn thành</button>
+                <button class="chip" type="button" data-status="overdue">Quá hạn</button>
+              </div>
+              <input id="search-input" class="search-input" type="search" placeholder="Tìm tên hoặc mô tả…" aria-label="Tìm công việc" />
+            </div>
+          </div>
+
+          <div id="task-list" class="task-list"></div>
+          <p id="empty-state" class="empty-state hidden">Chưa có công việc nào phù hợp bộ lọc hiện tại.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form id="edit-task-form" method="dialog" class="form-stack" novalidate>
+      <div class="dialog-header">
+        <h2>Cập nhật công việc</h2>
+        <button id="edit-cancel-x" class="btn-icon" type="button" aria-label="Đóng">×</button>
+      </div>
+      <input id="edit-id" type="hidden" />
+      <div>
+        <label for="edit-title">Tên công việc *</label>
+        <input id="edit-title" type="text" maxlength="200" required />
+      </div>
+      <div>
+        <label for="edit-description">Mô tả</label>
+        <textarea id="edit-description" rows="3" maxlength="2000"></textarea>
+      </div>
+      <div class="two-col">
+        <div>
+          <label for="edit-due-date">Thời hạn</label>
+          <input id="edit-due-date" type="date" />
+        </div>
+        <div class="checkbox-field">
+          <label for="edit-done" class="checkbox-label">
+            <input id="edit-done" type="checkbox" />
+            <span>Đã hoàn thành</span>
+          </label>
+        </div>
+      </div>
+      <p id="edit-error" class="form-error hidden" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="edit-cancel-btn" class="btn btn-secondary" type="button">Hủy</button>
+        <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="container footer">
+    <p>Project Môn Cloud Computing — Nhóm 03 · Endpoint kiểm tra: <code>/health</code> &amp; <code>/api/metrics</code></p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

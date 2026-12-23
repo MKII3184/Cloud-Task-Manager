@@ -1,0 +1,20 @@
+{
+  "name": "cloud-task-manager-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Cloud Task Manager (Node.js/Express + PostgreSQL 17)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate": "node src/migrate.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/api.test.js",
+    "load-test": "node ../scripts/load-test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

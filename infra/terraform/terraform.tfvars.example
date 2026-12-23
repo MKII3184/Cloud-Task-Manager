@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (gitignored) and replace placeholder values.
+resource_group_name = "rg-cloud-task-manager"
+location            = "southeastasia"
+project_prefix      = "ctmnhom03"
+container_image     = "ghcr.io/your-org/cloud-task-manager:v1.0"
+db_admin_user       = "pgadmin"
+db_admin_password   = "CHANGE_ME_STRONG_ADMIN_PASS"
+app_db_user         = "app_user"
+app_db_password     = "CHANGE_ME_STRONG_APP_PASS"
+jwt_secret          = "CHANGE_ME_AT_LEAST_32_RANDOM_CHARS"
+budget_amount_usd   = 20
+budget_alert_email  = "student@example.test"
+budget_start_date   = "2027-01-01T00:00:00Z"
